@@ -1,3 +1,14 @@
+/*
+* File: App.java
+* Author: Szász Benedek
+* Copyright: 2026, Szász Benedek
+* Group: Szoft I N
+* Date: 2026-04-17
+* Github: https://github.com/BenedekSzasz/
+* Licenc: MIT
+*/
+
+
 package com.example;
 
 import javafx.application.Application;

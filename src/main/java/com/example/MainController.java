@@ -1,5 +1,15 @@
-package com.example;
+/*
+* File: MainController.java
+* Author: Szász Benedek
+* Copyright: 2026, Szász Benedek
+* Group: Szoft I N
+* Date: 2026-04-17
+* Github: https://github.com/BenedekSzasz/
+* Licenc: MIT
+*/
 
+package com.example;
+import java.util.InputMismatchException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
@@ -22,14 +32,24 @@ public class MainController {
 
     void startCalc(){
         String radiusStr = radiusField.getText();
+        if (!isNumber(radiusStr)) {
+            throw new InputMismatchException();
+        }
         double radius = Double.parseDouble(radiusStr);
 
         String distanceStr = distanceField.getText();
+        if (!isNumber(distanceStr)) {
+            throw new InputMismatchException();
+        }
         double distance = Double.parseDouble(distanceStr);
 
 
-        double volume = 0;
+        double volume = Torus.calcVolume(radius, distance);
         volumeField.setText(String.valueOf(volume));
+    }
+
+    boolean isNumber(String input) {
+        return input.matches("^[0-9]+$");
     }
 
 }
